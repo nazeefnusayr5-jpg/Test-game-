@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Cookie Clicker</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: #f4e4bc;
+        margin-top: 50px;
+    }
+
+    h1 {
+        color: #5a3d1e;
+    }
+
+    #cookie {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: #8b5a2b;
+        margin: 20px auto;
+        cursor: pointer;
+        position: relative;
+        box-shadow: inset -10px -10px 0 rgba(0,0,0,0.2);
+        transition: transform 0.1s;
+    }
+
+    #cookie:active {
+        transform: scale(0.95);
+    }
+
+    .chip {
+        width: 20px;
+        height: 20px;
+        background: #3b2414;
+        border-radius: 50%;
+        position: absolute;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+    #stats {
+        font-size: 22px;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+
+<h1>🍪 Mini Cookie Clicker</h1>
+
+<div id="stats">
+    Cookies: <span id="cookies">0</span><br>
+    Auto Clickers: <span id="autoClickers">0</span>
+</div>
+
+<div id="cookie">
+    <div class="chip" style="top:30px; left:50px;"></div>
+    <div class="chip" style="top:80px; left:130px;"></div>
+    <div class="chip" style="top:140px; left:70px;"></div>
+    <div class="chip" style="top:60px; left:90px;"></div>
+</div>
+
+<button id="buyAuto">
+    Buy Auto Clicker (10 Cookies)
+</button>
+
+<script>
+let cookies = 0;
+let autoClickers = 0;
+
+const cookiesDisplay = document.getElementById("cookies");
+const autoDisplay = document.getElementById("autoClickers");
+
+function updateScreen() {
+    cookiesDisplay.textContent = cookies;
+    autoDisplay.textContent = autoClickers;
+}
+
+document.getElementById("cookie").addEventListener("click", () => {
+    cookies++;
+    updateScreen();
+});
+
+document.getElementById("buyAuto").addEventListener("click", () => {
+    if (cookies >= 10) {
+        cookies -= 10;
+        autoClickers++;
+        updateScreen();
+    }
+});
+
+setInterval(() => {
+    cookies += autoClickers;
+    updateScreen();
+}, 1000);
+
+updateScreen();
+</script>
+
+</body>
+</html>
